@@ -25,3 +25,13 @@
  .certificate { animation:cert-enter .24s ease-out; }
  @keyframes cert-enter { from { opacity:0; transform:translateY(6px); } }
 }
+.certificate { text-align:left; display:flex; flex-direction:column; }
+body:has(.cert-viewer[open]) { overflow:hidden; }
+.cert-viewer[open] { display:flex; flex-direction:column; width:100%; max-width:none; height:100dvh; max-height:none; background:#111728; color:white; }
+.viewer-bar { display:flex; align-items:center; padding:12px; gap:8px; }
+.viewer-bar strong { margin-right:auto; }
+.viewer-bar button { padding:12px; background:#283453; border-radius:10px; }
+.viewer-image { flex:1; min-height:0; overflow:auto; }
+.viewer-image img { width:100%; height:100%; object-fit:contain; }
+.viewer-image .zoomed { width:200%; max-width:none; height:auto; min-width:1050px; }
+@media(orientation:landscape) { .viewer-image .zoomed { width:150%; } }

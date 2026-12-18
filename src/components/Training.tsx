@@ -1,3 +1,4 @@
+import CertificateViewer from "./CertificateViewer";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { certificates } from "./certificates";
@@ -10,6 +11,7 @@ function subscribe(update: () => void) {
 }
 
 export default function Training() {
+  const [active, setActive] = useState<{ id: string; title: string } | null>(null);
   const size = useSyncExternalStore(subscribe, () => compact.matches) ? 2 : 6;
   const [index, setIndex] = useState(0);
   const start = Math.floor(index / size) * size;
@@ -46,12 +48,12 @@ export default function Training() {
         }}
       >
         {certificates.slice(start, start + size).map(([id, title, issuer, date]) => (
-          <a key={id} className="certificate" href={`/certificates/${id}.png`}>
+          <button key={id} className="certificate" onClick={() => setActive({id, title})}>
             <img loading="lazy" src={`/certificates/${id}.webp`} alt="" />
             <Expand aria-hidden="true"/>
             <strong>{title}</strong>
             <span>{issuer}{date && " · " + date}</span>
-          </a>
+          </button>
         ))}
       </div>
       <div className="cert-controls">
@@ -59,6 +61,8 @@ export default function Training() {
         <span className="sr-only" aria-live="polite">Certificates {start + 1} to {start + size} of {certificates.length}</span>
         <button aria-label="Next certificates" disabled={start + size >= certificates.length} onClick={() => move(1)}><ChevronRight/></button>
       </div>
+      {active && <CertificateViewer {...active} close={() => setActive(null)} />}
     </section>
   );
 }
+
