@@ -1,16 +1,20 @@
 import { MapPin, Linkedin, Github } from "lucide-react";
-import portrait from "@/assets/thumbs/faiaz-portrait-1024.webp";
-import smallPortrait from "@/assets/thumbs/faiaz-portrait-512.webp";
+const portrait = "/faiaz-portrait-1024.webp";
+const smallPortrait = "/faiaz-portrait-512.webp";
 import "./portrait.css";
 
 export default function Hero() {
-  return <section id="home" className="intro wrap">
+  return <section onPointerMove={event => {
+      const box = event.currentTarget.getBoundingClientRect();
+      event.currentTarget.style.setProperty("--drift", (event.clientX - box.left - box.width / 2) / 55 + "px");
+    }} id="home" className="intro wrap">
     <div className="identity">
       <h1>Kh Faiaz<br/>Hasan</h1>
       <p>Flutter AI Engineer</p>
       <div className="location"><MapPin size={20}/> Dhaka, Bangladesh</div>
+      <div className="intro-line">I build Flutter apps for property management, travel and education.</div>
       <div className="actions">
-        <a className="primary-link" href="#portfolio">View projects ↗</a>
+        <a className="primary-link" href="#portfolio">View projects <span>↗</span></a>
         <a href="https://github.com/faiaz5415" aria-label="GitHub"><Github/></a>
         <a href="https://www.linkedin.com/in/faiazhasan5/" aria-label="LinkedIn"><Linkedin/></a>
       </div>
@@ -23,4 +27,3 @@ export default function Hero() {
     </div>
   </section>;
 }
-
