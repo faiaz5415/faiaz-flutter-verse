@@ -1,3 +1,4 @@
+import {Current} from "./Plus";
 import { ArrowUpRight, ChevronLeft, ChevronRight, CornerDownRight } from "lucide-react";
 import { useState } from "react";
 import "./experience.css";
@@ -5,6 +6,7 @@ import "./experience.css";
 type Props = { projects: string[][]; open: (index:number) => void };
 
 export default function Experience({projects, open}: Props) {
+  const [current,setCurrent]=useState(true);
   const [index, setIndex] = useState(projects.findIndex(([name]) => name === "STEMRN"));
   const [name,,preview,summary] = projects[index];
   function change(step:number) {
@@ -14,7 +16,7 @@ export default function Experience({projects, open}: Props) {
   return (
     <section id="experience" className="employment">
       <h2>Where I’ve worked<span>.</span></h2>
-      <div className="job">
+      <div className="switch"><button aria-pressed={current} onClick={()=>setCurrent(true)}>SetuOps · Current</button><button aria-pressed={!current} onClick={()=>setCurrent(false)}>Softvence Agency</button></div>{current?<Current/>:<div className="job">
         <div className="employer">
           <a href="https://softvence.agency/" target="_blank" rel="noreferrer">
             <CornerDownRight/> Softvence Agency <ArrowUpRight/>
@@ -36,7 +38,6 @@ export default function Experience({projects, open}: Props) {
             <button aria-label="Next Softvence project" onClick={()=>change(1)}><ChevronRight/></button>
           </div>
         </div>
-      </div>
-    </section>
+      </div>}</section>
   );
 }
