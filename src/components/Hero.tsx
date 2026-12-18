@@ -1,5 +1,5 @@
 import { MapPin, Linkedin, Github } from "lucide-react";
-import portrait from "@/assets/faiaz-portrait.jpg";
+import portrait from "@/assets/faiaz-portrait.png";
 import "./portrait.css";
 
 export default function Hero() {
@@ -15,7 +15,7 @@ export default function Hero() {
       </div>
     </div>
     <div className="art">
-      <img className="portrait" src={portrait} alt="Kh Faiaz Hasan" width="640" height="960"/>
+      <img className="portrait" src={portrait} alt="Kh Faiaz Hasan" width="1024" height="1536"/>
     </div>
   </section>;
 }
