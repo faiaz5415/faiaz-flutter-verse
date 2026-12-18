@@ -8,7 +8,7 @@ import Contact from "@/components/Contact";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <div className="folio min-h-screen">
       <Navigation />
       <Hero />
       <About />
@@ -22,3 +22,4 @@ const Index = () => {
 };
 
 export default Index;
+
