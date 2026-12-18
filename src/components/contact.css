@@ -1,0 +1,15 @@
+.reach { background:linear-gradient(115deg,#0736ef,#1226c9); color:white; padding:64px 0; }
+.reach .wrap { display:flex; gap:6%; align-items:center; }
+.reach h2,.address { font:normal clamp(64px,8vw,108px)/1 Anton,sans-serif; text-transform:uppercase; }
+.reach h2 { padding-right:6%; border-right:1px solid #ffffff80; }
+.address { display:block; font-size:clamp(24px,4vw,60px); margin:18px 0 26px; overflow-wrap:anywhere; }
+.channels { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; }
+.channels a { padding-block:12px; font-weight:600; }
+.channels a:first-child { display:flex; align-items:center; gap:10px; background:white; color:#1234dd; padding:12px 22px; border-radius:6px; }
+.reach a:hover { text-decoration:underline; text-underline-offset:4px; }
+.folio .reach a:focus-visible { outline-color:white; }
+@media(max-width:760px) {
+ .reach .wrap { display:block; }
+ .reach h2 { border:none; margin-bottom:22px; }
+ .address { font-size:7.3vw; }
+}
