@@ -2,7 +2,7 @@
 .personal-grid { margin-bottom:20px; }
 .personal-grid article { display:flex; align-items:center; background:#ebeaff; padding:24px; gap:16px; }
 .personal-grid article:first-child { grid-column:1/-1; background:#e7dfff; padding:clamp(22px,4vw,50px); }
-.personal-grid article:first-child h3 { font-size:clamp(32px,4.5vw,58px); }
+.personal-grid article:first-child h3 { font-size:clamp(28px,3.5vw,46px); }
 .personal-grid .illustration { flex:0 0 40%; aspect-ratio:1; background-size:201%; background-position:left bottom; border-radius:18px; }
 .personal-grid article:first-child .illustration { background-position:left top; flex-basis:34%; }
 .personal-grid article:last-child .illustration { background-position:right bottom; }
@@ -12,4 +12,13 @@
 @media(max-width:600px) {
  .personal-grid article { flex-direction:column-reverse; align-items:stretch; }
  .personal-grid .illustration { width:100%; max-width:240px; align-self:center; }
+}
+
+.personal-grid article > div:first-child { min-width:0; }
+.personal-grid article h3 {
+  font:700 clamp(22px,2vw,28px)/1.24 Inter, "Segoe UI", sans-serif;
+  letter-spacing:normal;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+  margin-bottom:12px;
 }
