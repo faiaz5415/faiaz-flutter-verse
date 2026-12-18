@@ -1,5 +1,5 @@
 import CertificateViewer from "./CertificateViewer";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { certificates } from "./certificates";
 import "./training.css";
@@ -17,6 +17,19 @@ export default function Training() {
   const start = Math.floor(index / size) * size;
   const section = useRef<HTMLElement>(null);
   const touch = useRef<[number, number] | null>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      for (const [id] of certificates.slice(start, start + size * 2)) {
+        const img = new Image();
+        img.src = "/certificates/" + id + ".webp";
+      }
+      observer.disconnect();
+    }, {rootMargin:"700px"});
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  },[start,size]);
 
   function move(step: number) {
     const next = start + step * size;
@@ -61,8 +74,13 @@ export default function Training() {
         <span className="sr-only" aria-live="polite">Certificates {start + 1} to {start + size} of {certificates.length}</span>
         <button aria-label="Next certificates" disabled={start + size >= certificates.length} onClick={() => move(1)}><ChevronRight/></button>
       </div>
-      {active && <CertificateViewer {...active} close={() => setActive(null)} />}
+      {active && <CertificateViewer {...active} move={step=>{
+        const current = certificates.findIndex(([id])=>id===active.id);
+        const next = (current + step + certificates.length) % certificates.length;
+        const [id,title] = certificates[next];
+        setActive({id,title});
+        setIndex(next);
+      }} close={() => setActive(null)} />}
     </section>
   );
 }
-
