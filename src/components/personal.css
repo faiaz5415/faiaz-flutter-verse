@@ -1,11 +1,11 @@
 .profile h2,.personal-title { color:#1034de; }
 .personal-grid { margin-bottom:20px; }
 .personal-grid article { display:flex; align-items:center; background:#ebeaff; padding:24px; gap:16px; }
-.personal-grid article:first-child { grid-column:1/-1; background:#e7dfff; padding:clamp(22px,4vw,50px); }
-.personal-grid article:first-child h3 { font-size:clamp(28px,3.5vw,46px); }
+.featured-work article:first-child { grid-column:1/-1; background:#e7dfff; padding:clamp(22px,4vw,50px); }
+.featured-work article:first-child h3 { font-size:clamp(28px,3.5vw,46px); }
 .personal-grid .illustration { flex:0 0 40%; aspect-ratio:1; background-size:201%; background-position:left bottom; border-radius:18px; }
-.personal-grid article:first-child .illustration { background-position:left top; flex-basis:34%; }
-.personal-grid article:last-child .illustration { background-position:right bottom; }
+.featured-work article:first-child .illustration { background-position:left top; flex-basis:34%; }
+.featured-work article:last-child .illustration { background-position:right bottom; }
 .personal-grid .links a { background:#1237dd; color:white; text-decoration:none; padding:10px 18px; border-radius:6px; }
 .personal-grid .links a:hover { background:#081e91; }
 .personal-grid .links { gap:10px; }
@@ -22,3 +22,8 @@
   overflow-wrap:anywhere;
   margin-bottom:12px;
 }
+
+.more-work { display:block; margin:24px auto; padding:12px 26px; border:1px solid var(--blue); color:var(--blue); border-radius:8px; font-weight:600; }
+.more-work:hover { background:#eff3ff; }
+.extra-work .illustration { background-image:url('/project-icons.webp'); background-size:400% 200%; }
+.extra-work strong { display:block; margin-top:14px; color:#203c91; }

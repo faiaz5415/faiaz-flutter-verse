@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { personalProjects } from "./personalProjects";
 import "./personal.css";
 
@@ -21,9 +22,10 @@ const featured = [
 ];
 
 export default function PersonalWork() {
+  const [expanded, setExpanded] = useState(false);
   return <>
     <h2 className="personal-title">Personal projects</h2>
-    <div className="personal-grid">
+    <div className="personal-grid featured-work">
       {featured.map(project => (
         <article key={project.title}>
           <div>
@@ -38,8 +40,31 @@ export default function PersonalWork() {
         </article>
       ))}
     </div>
-    <ul className="project-list">
-      {personalProjects.map(([name,url]) => <li key={name}>{url ? <a href={url}>{name} ↗</a> : name + " (in progress)"}</li>)}
-    </ul>
+    <button
+      type="button"
+      className="more-work"
+      aria-expanded={expanded}
+      aria-controls="more-projects"
+      onClick={() => setExpanded(!expanded)}
+    >
+      {expanded ? "Show less ↑" : "See more (" + personalProjects.length + ") ↓"}
+    </button>
+    <div id="more-projects" hidden={!expanded}>
+      {expanded && <div className="personal-grid extra-work">
+        {personalProjects.map(([name, url, description], index) => (
+          <article key={name}>
+            <div>
+              <h3>{name}</h3>
+              <p>{description}</p>
+              {url ? <div className="links"><a href={url}>GitHub ↗</a></div> : <strong>In progress</strong>}
+            </div>
+            <div className="illustration" aria-hidden="true"
+              style={{ backgroundPosition: (index % 4) * 100 / 3 + "% " + Math.floor(index / 4) * 100 + "%" }}
+            />
+          </article>
+        ))}
+      </div>}
+    </div>
   </>;
 }
+
