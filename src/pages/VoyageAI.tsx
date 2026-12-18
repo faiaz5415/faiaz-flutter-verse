@@ -1,4 +1,4 @@
-import screenshot from "@/assets/projects/voyage.png";
+import screenshot from "@/assets/thumbs/voyage-480.webp";
 
 export default function VoyageAI() {
   return <main className="folio"><div className="wrap section">
@@ -17,3 +17,4 @@ export default function VoyageAI() {
     </section>
   </div></main>;
 }
+

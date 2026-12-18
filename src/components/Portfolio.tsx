@@ -1,3 +1,9 @@
+import kindpackPreview from "@/assets/thumbs/kindpack-480.webp";
+import voyagePreview from "@/assets/thumbs/voyage-480.webp";
+import jayseaPreview from "@/assets/thumbs/jaysea-480.webp";
+import stemrnPreview from "@/assets/thumbs/stemrn-480.webp";
+import proppinPreview from "@/assets/thumbs/proppin-480.webp";
+import ojaisPreview from "@/assets/thumbs/ojais-480.webp";
 import "./work.css";
 import proppin from "@/assets/projects/proppin.jpg";
 import ojais from "@/assets/projects/ojais.png";
@@ -8,22 +14,22 @@ import kindpack from "@/assets/projects/kindpack.png";
 import { personalProjects } from "./personalProjects";
 
 const work = [
-  ["Proppin", proppin, "Property and tenant management"],
-  ["Ojais Food Scanner", ojais, "Food recognition and nutrition analysis"],
-  ["Voyage AI", voyage, "Itineraries, maps and live travel chat"],
-  ["STEMRN", stemrn, "Learning tools for nursing professionals"],
-  ["Jaysea AI", jaysea, "Chat with custom identities and boundaries"],
-  ["Kind Pack", kindpack, "Enterprise operations · In development"],
+  ["Proppin", proppin, proppinPreview, "Property and tenant management"],
+  ["Ojais Food Scanner", ojais, ojaisPreview, "Food recognition and nutrition analysis"],
+  ["Voyage AI", voyage, voyagePreview, "Itineraries, maps and live travel chat"],
+  ["STEMRN", stemrn, stemrnPreview, "Learning tools for nursing professionals"],
+  ["Jaysea AI", jaysea, jayseaPreview, "Chat with custom identities and boundaries"],
+  ["Kind Pack", kindpack, kindpackPreview, "Enterprise operations · In development"],
 ];
 
 export default function Portfolio() {
   return <section className="wrap section" id="portfolio">
     <h2>Selected work</h2>
     <div className="gallery">
-      {work.map(([name, image, summary]) => (
+      {work.map(([name, image, preview, summary]) => (
         <article key={name}>
           <a className="screen" href={image} aria-label={`Open full screenshot of ${name}`}>
-            <img src={image} loading="lazy" alt={name} />
+            <img src={preview} loading="lazy" decoding="async" alt={name} />
           </a>
           <div className="caption">
             <h3>{name}</h3>
@@ -51,3 +57,4 @@ export default function Portfolio() {
     </ul>
   </section>;
 }
+
