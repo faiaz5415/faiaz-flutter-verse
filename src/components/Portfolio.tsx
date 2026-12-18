@@ -11,7 +11,7 @@ import voyage from "@/assets/projects/voyage.png";
 import stemrn from "@/assets/projects/stemrn.jpg";
 import jaysea from "@/assets/projects/jaysea.png";
 import kindpack from "@/assets/projects/kindpack.png";
-import { personalProjects } from "./personalProjects";
+import PersonalWork from "./PersonalWork";
 
 const work = [
   ["Proppin", proppin, proppinPreview, "Property and tenant management"],
@@ -46,15 +46,8 @@ export default function Portfolio() {
         </article>
       ))}
     </div>
-    <h2>Personal projects</h2>
-    <article className="personal">
-      <h3>Bangla Carambola Companion</h3>
-      <p>A bilingual crop disease tool with visual heatmaps that explain the diagnosis.</p>
-      <div className="links"><a href="https://kamrangabondhu.app">Live demo ↗</a><a href="https://github.com/faiaz5415/bangla-carambola-companion">Source code ↗</a></div>
-    </article>
-    <ul className="project-list">
-      {personalProjects.map(([name,url]) => <li key={name}>{url ? <a href={url}>{name} ↗</a> : name + " (in progress)"}</li>)}
-    </ul>
+    <PersonalWork />
   </section>;
 }
+
 
