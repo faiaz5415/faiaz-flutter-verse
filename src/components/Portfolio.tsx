@@ -1,3 +1,4 @@
+import Experience from "./Experience";
 import { useState } from "react";
 import { Apple, Play } from "lucide-react";
 import ProjectDialog from "./ProjectDialog";
@@ -52,6 +53,7 @@ export default function Portfolio() {
       ))}
     </div>
     {active !== null && <ProjectDialog work={work} initial={active} close={()=>setActive(null)} />}
+    <Experience projects={work} open={setActive} />
     <PersonalWork />
   </section>;
 }
