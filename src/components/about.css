@@ -1,0 +1,26 @@
+.bio-panel,.credentials,.personal-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.bio-panel { grid-template-columns:2fr 3fr; margin-bottom:20px; }
+.skyline,.story,.credentials section,.personal-grid article { border-radius:20px; overflow:hidden; }
+.skyline,.illustration { background-image:url('/portfolio-art.webp'); background-size:cover; }
+.skyline { background-size:auto 200%; background-position:right top; min-height:260px; background-color:#e9eeff; }
+.skyline span { display:inline-flex; gap:6px; align-items:center; margin:18px; padding:7px 14px; border-radius:30px; background:white; font-size:14px; font-weight:600; }
+.story,.credentials section { padding:clamp(20px,3vw,40px); background:#eef1ff; }
+.profile h3,.personal-grid h3 { font:normal clamp(28px,3vw,42px)/1.16 Anton,sans-serif; text-transform:uppercase; letter-spacing:0; }
+.story strong { display:inline-block; padding:5px 14px; color:white; background:#123ae2; margin-bottom:16px; transform:skew(-6deg); }
+.credentials section { border:1px solid #dbe3ff; background:linear-gradient(145deg,#f1f4ff,#fff); }
+.credentials h3 { display:flex; gap:14px; align-items:center; color:#1134d3; font-size:clamp(25px,2.4vw,34px); margin-bottom:26px; }
+.credentials h4 { font-size:clamp(17px,1.5vw,21px); line-height:1.3; letter-spacing:-.025em; font-weight:700; }
+.credentials p { font-size:15px; margin-top:4px; }
+.degrees { margin-left:8px; border-left:2px solid #bac7ff; }
+.degrees li { padding-left:24px; position:relative; }
+.degrees li+li { margin-top:22px; }
+.degrees li:before { content:""; position:absolute; top:6px; left:-7px; background:#123ae2; width:12px; height:12px; border-radius:50%; box-shadow:0 0 0 4px #e2e8ff; }
+.degrees span { color:#103ac8; font-weight:700; font-size:14px; display:block; margin-bottom:5px; }
+.courses { display:grid; gap:12px; }
+.courses li { display:flex; align-items:center; gap:16px; padding:20px 16px; background:white; border:1px solid #dbe3ff; border-radius:14px; }
+.courses svg { flex:none; color:#123ae2; background:#edf1ff; padding:10px; width:46px; height:46px; border-radius:12px; }
+@media(max-width:850px) {
+ .credentials,.bio-panel,.personal-grid { grid-template-columns:1fr; }
+ .skyline { aspect-ratio:1.65; min-height:0; background-size:200% auto; background-position:100% 15%; }
+}
+.skyline { background-size:201% auto; background-position:100% 14%; } @media(min-width:851px) and (max-width:1030px) { .skyline { background-size:auto 202%; background-position:right top; } }
