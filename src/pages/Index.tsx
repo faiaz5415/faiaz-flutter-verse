@@ -1,27 +1,16 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Services from "@/components/Services";
 import Skills from "@/components/Skills";
 import Portfolio from "@/components/Portfolio";
 import Contact from "@/components/Contact";
+import "./home.css";
 
-const Index = () => {
-  return (
-    <div className="folio min-h-screen">
-      <Navigation />
-      <Hero />
-      <Portfolio />
-      <About />
-      <Services />
-      <Skills />
-
-      <Contact />
-
-    </div>
-  );
-};
-
-export default Index;
-
-
+export default function Index() {
+  return <div className="folio">
+    <a className="skip" href="#main">Skip to content</a>
+    <Navigation />
+    <main id="main"><Hero /><Portfolio /><About /><Skills /></main>
+    <Contact />
+  </div>;
+}
