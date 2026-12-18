@@ -13,3 +13,11 @@
  .reach h2 { border:none; margin-bottom:22px; }
  .address { font-size:7.3vw; }
 }
+.reach .address,.channels a { display:inline-flex; align-items:center; gap:8px; }
+.address svg { width:.78em; height:.78em; flex:none; }
+.reach .address { font:600 clamp(18px,3.2vw,48px)/1.3 Inter,sans-serif; text-transform:none; }
+@media(max-width:760px) {
+ .reach .address { font-size:6vw; }
+ .channels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .channels a:first-child { padding-inline:10px; }
+}
