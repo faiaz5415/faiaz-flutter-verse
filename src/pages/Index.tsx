@@ -11,10 +11,11 @@ const Index = () => {
     <div className="folio min-h-screen">
       <Navigation />
       <Hero />
+      <Portfolio />
       <About />
       <Services />
       <Skills />
-      <Portfolio />
+
       <Contact />
 
     </div>
@@ -22,4 +23,5 @@ const Index = () => {
 };
 
 export default Index;
+
 
