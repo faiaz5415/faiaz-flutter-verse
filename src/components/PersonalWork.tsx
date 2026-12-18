@@ -64,7 +64,10 @@ export default function PersonalWork() {
           </article>
         ))}
       </div>}
+      <button className="more-work" onClick={() => {
+        setExpanded(false);
+        document.querySelector(".featured-work").scrollIntoView();
+      }}>Show less ↑</button>
     </div>
   </>;
 }
-

@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { Apple, Play } from "lucide-react";
+import ProjectDialog from "./ProjectDialog";
 import kindpackPreview from "@/assets/thumbs/kindpack-480.webp";
 import voyagePreview from "@/assets/thumbs/voyage-480.webp";
 import jayseaPreview from "@/assets/thumbs/jaysea-480.webp";
@@ -23,31 +26,32 @@ const work = [
 ];
 
 export default function Portfolio() {
+  const [active,setActive] = useState<number | null>(null);
   return <section className="wrap section" id="portfolio">
     <h2>Selected work</h2>
     <div className="gallery">
-      {work.map(([name, image, preview, summary]) => (
+      {work.map(([name, , preview, summary], index) => (
         <article key={name}>
-          <a className="screen" href={image} aria-label={`Open full screenshot of ${name}`}>
+          <button className="screen" onClick={()=>setActive(index)} aria-label={`Open full screenshot of ${name}`}>
             <img src={preview} loading="lazy" decoding="async" alt={name} />
-          </a>
+          </button>
           <div className="caption">
             <h3>{name}</h3>
             <p>{summary}</p>
+            <button className="details-link" onClick={()=>setActive(index)}>View details ↗</button>
             {name === "Proppin" && <div className="links">
-              <a href="https://play.google.com/store/apps/details?id=com.proppin.app">Google Play ↗</a>
-              <a href="https://apps.apple.com/us/app/proppin/id6801822650">App Store ↗</a>
+              <a href="https://play.google.com/store/apps/details?id=com.proppin.app"><Play size={16}/> Google Play</a>
+              <a href="https://apps.apple.com/us/app/proppin/id6801822650"><Apple size={16}/> App Store</a>
             </div>}
             {name === "Voyage AI" && <div className="links">
               <a href="/projects/voyage-ai">Read case study →</a>
-              <a href="https://play.google.com/store/apps/details?id=com.voyageApp&hl=en">Google Play ↗</a>
+              <a href="https://play.google.com/store/apps/details?id=com.voyageApp&hl=en"><Play size={16}/> Google Play</a>
             </div>}
           </div>
         </article>
       ))}
     </div>
+    {active !== null && <ProjectDialog work={work} initial={active} close={()=>setActive(null)} />}
     <PersonalWork />
   </section>;
 }
-
-
