@@ -15,3 +15,4 @@ export default function Index() {
   </div>;
 }
 
+import "../components/gallery.css";
