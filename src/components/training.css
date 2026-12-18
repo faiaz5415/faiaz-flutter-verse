@@ -1,0 +1,27 @@
+.profile .credentials { display:block; }
+.profile .degrees { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; border:0; }
+.profile .degrees li { margin:0; border-left:2px solid #bac7ff; }
+.training { margin-top:44px; scroll-margin:18px; }
+.training header,.cert-controls { display:flex; align-items:center; gap:14px; }
+.training header { justify-content:space-between; flex-wrap:wrap; margin-bottom:22px; }
+.training header h3 { border-left:7px solid var(--blue); padding-left:14px; margin:0; }
+.training header span { background:#e8eeff; color:#153bbb; font-weight:700; padding:7px 16px; border-radius:30px; }
+.cert-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; touch-action:pan-y pinch-zoom; }
+.certificate { position:relative; background:linear-gradient(145deg,#fff,#e9edff); padding:12px 12px 20px; border:1px solid #cfd7f3; border-radius:16px; }
+.certificate:hover { border-color:var(--blue); }
+.certificate img { width:100%; aspect-ratio:1.35; object-fit:contain; background:white; border-radius:8px; }
+.certificate svg { position:absolute; top:12px; right:12px; width:36px; height:36px; padding:8px; color:var(--blue); background:white; border-radius:9px; box-shadow:0 2px 10px #14204722; }
+.certificate strong,.certificate span { display:block; margin-inline:5px; }
+.certificate strong { color:black; font-size:19px; line-height:1.3; margin-block:14px 6px; }
+.certificate span { color:var(--muted); font-size:15px; }
+.cert-controls { justify-content:center; margin-top:24px; }
+.cert-controls button { padding:9px; background:var(--blue); color:white; border-radius:12px; }
+.cert-controls svg { width:32px; height:32px; stroke-width:3; }
+.cert-controls button:disabled { background:#e6ebff; color:#687aba; }
+@media(max-width:940px) { .cert-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:850px) { .profile .degrees { grid-template-columns:1fr; } }
+@media(max-width:640px) { .cert-grid { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:no-preference) {
+ .certificate { animation:cert-enter .24s ease-out; }
+ @keyframes cert-enter { from { opacity:0; transform:translateY(6px); } }
+}

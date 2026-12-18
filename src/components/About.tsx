@@ -1,4 +1,5 @@
-import { GraduationCap, Layers, MapPin, Code2, PenTool, Smartphone } from "lucide-react";
+import Training from "./Training";
+import { GraduationCap, MapPin } from "lucide-react";
 import "./about.css";
 
 const education = [
@@ -7,11 +8,7 @@ const education = [
   ["2018", "Secondary School Certificate", "Kushtia Zilla School"],
 ];
 
-const courses = [
-  { name: "Flutter Development", provider: "ICT Ministry & Bangladesh Computer Council", Icon: Smartphone },
-  { name: "Flutter App Development", provider: "Ostad Pro", Icon: Code2 },
-  { name: "UI/UX Design Fundamentals", provider: "Ostad", Icon: PenTool },
-];
+
 
 export default function About() {
   return (
@@ -38,18 +35,9 @@ export default function About() {
             ))}
           </ol>
         </section>
-        <section>
-          <h3><Layers size={30}/>Professional training</h3>
-          <ul className="courses">
-            {courses.map(({name, provider, Icon}) => (
-              <li key={name}>
-                <Icon aria-hidden="true" />
-                <div><h4>{name}</h4><p>{provider}</p></div>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
+      <Training />
     </section>
   );
 }
+
