@@ -1,3 +1,5 @@
+import {More} from "./Plus";
+import {paths} from "./ProjectDialog";
 import Experience from "./Experience";
 import { useState } from "react";
 import { Apple, Play } from "lucide-react";
@@ -17,7 +19,7 @@ import jaysea from "@/assets/projects/jaysea.png";
 import kindpack from "@/assets/projects/kindpack.png";
 import PersonalWork from "./PersonalWork";
 
-const work = [
+export const work = [
   ["Proppin", proppin, proppinPreview, "Property and tenant management"],
   ["Ojais Food Scanner", ojais, ojaisPreview, "Food recognition and nutrition analysis"],
   ["Voyage AI", voyage, voyagePreview, "Itineraries, maps and live travel chat"],
@@ -39,13 +41,13 @@ export default function Portfolio() {
           <div className="caption">
             <h3>{name}</h3>
             <p>{summary}</p>
-            <button className="details-link" onClick={()=>setActive(index)}>View details ↗</button>
+            <button className="details-link" onClick={()=>setActive(index)}>Quick view ↗</button> <a className="read" href={paths[index]}>Case study →</a>
             {name === "Proppin" && <div className="links">
               <a href="https://play.google.com/store/apps/details?id=com.proppin.app"><Play size={16}/> Google Play</a>
               <a href="https://apps.apple.com/us/app/proppin/id6801822650"><Apple size={16}/> App Store</a>
             </div>}
             {name === "Voyage AI" && <div className="links">
-              <a href="/projects/voyage-ai">Read case study →</a>
+              
               <a href="https://play.google.com/store/apps/details?id=com.voyageApp&hl=en"><Play size={16}/> Google Play</a>
             </div>}
           </div>
@@ -54,6 +56,6 @@ export default function Portfolio() {
     </div>
     {active !== null && <ProjectDialog work={work} initial={active} close={()=>setActive(null)} />}
     <Experience projects={work} open={setActive} />
-    <PersonalWork />
+    <More/><PersonalWork />
   </section>;
 }
