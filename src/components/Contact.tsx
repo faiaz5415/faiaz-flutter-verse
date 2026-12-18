@@ -1,7 +1,16 @@
-import { Send, Mail, Github, Linkedin, FileText, Phone, Facebook } from "lucide-react";
+import { useState } from "react";
+import { Copy, Send, Mail, Github, Linkedin, FileText, Phone, Facebook } from "lucide-react";
 import "./contact.css";
 
 export default function Contact() {
+  const [status, setStatus] = useState("Copy email");
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText("faiazzhasan@gmail.com");
+      setStatus("Copied!");
+    } catch { setStatus("Select the address to copy"); }
+    setTimeout(() => setStatus("Copy email"), 2500);
+  }
   return (
     <footer id="contact" className="reach">
       <div className="wrap">
@@ -9,6 +18,7 @@ export default function Contact() {
         <div>
           <p>Available for freelance Flutter projects and collaborations.</p>
           <a className="address" href="mailto:faiazzhasan@gmail.com"><Mail aria-hidden="true"/>faiazzhasan@gmail.com</a>
+          <button className="copy" onClick={copyEmail} aria-live="polite"><Copy size={16}/>{status}</button>
           <div className="channels">
             <a href="mailto:faiazzhasan@gmail.com"><Send size={18}/> Email me</a>
             <a href="https://github.com/faiaz5415"><Github size={19} aria-hidden="true"/> GitHub ↗</a>
@@ -17,9 +27,9 @@ export default function Contact() {
             <a href="tel:+8801521759545"><Phone size={19} aria-hidden="true"/> Phone</a>
             <a href="https://www.facebook.com/faiazz39/"><Facebook size={19} aria-hidden="true"/> Facebook ↗</a>
           </div>
+          <small>© {new Date().getFullYear()} Kh Faiaz Hasan</small>
         </div>
       </div>
     </footer>
   );
 }
-
