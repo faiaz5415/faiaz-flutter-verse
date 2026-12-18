@@ -1,4 +1,4 @@
-.profile h2,.personal-title { color:#1034de; }
+.profile h2,.personal-title { color:#000; }
 .personal-grid { margin-bottom:20px; }
 .personal-grid article { display:flex; align-items:center; background:#ebeaff; padding:24px; gap:16px; }
 .featured-work article:first-child { grid-column:1/-1; background:#e7dfff; padding:clamp(22px,4vw,50px); }

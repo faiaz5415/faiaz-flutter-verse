@@ -5,10 +5,11 @@
 .skyline { background-size:auto 200%; background-position:right top; min-height:260px; background-color:#e9eeff; }
 .skyline span { display:inline-flex; gap:6px; align-items:center; margin:18px; padding:7px 14px; border-radius:30px; background:white; font-size:14px; font-weight:600; }
 .story,.credentials section { padding:clamp(20px,3vw,40px); background:#eef1ff; }
-.profile h3 { font:normal clamp(28px,3vw,42px)/1.16 Anton,sans-serif; text-transform:uppercase; letter-spacing:0; }
+.section.profile h3 { color:#000; font:700 clamp(26px,2.6vw,36px)/1.25 Inter, "Segoe UI", sans-serif; letter-spacing:normal; }
 .story strong { display:inline-block; padding:5px 14px; color:white; background:#123ae2; margin-bottom:16px; transform:skew(-6deg); }
 .credentials section { border:1px solid #dbe3ff; background:linear-gradient(145deg,#f1f4ff,#fff); }
-.credentials h3 { display:flex; gap:14px; align-items:center; color:#1134d3; font-size:clamp(25px,2.4vw,34px); margin-bottom:26px; }
+.credentials h3 svg { flex:none; color:#1134d3; }
+.profile .credentials h3 { display:flex; gap:12px; align-items:center; font-size:clamp(21px,2vw,28px); margin-bottom:26px; }
 .credentials h4 { font-size:clamp(17px,1.5vw,21px); line-height:1.3; letter-spacing:-.025em; font-weight:700; }
 .credentials p { font-size:15px; margin-top:4px; }
 .degrees { margin-left:8px; border-left:2px solid #bac7ff; }
@@ -24,4 +25,3 @@
  .skyline { aspect-ratio:1.65; min-height:0; background-size:200% auto; background-position:100% 15%; }
 }
 .skyline { background-size:201% auto; background-position:100% 14%; } @media(min-width:851px) and (max-width:1030px) { .skyline { background-size:auto 202%; background-position:right top; } }
-
