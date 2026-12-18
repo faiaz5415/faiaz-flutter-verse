@@ -1,5 +1,6 @@
 import { MapPin, Linkedin, Github } from "lucide-react";
-import portrait from "@/assets/faiaz-portrait.png";
+import portrait from "@/assets/thumbs/faiaz-portrait-1024.webp";
+import smallPortrait from "@/assets/thumbs/faiaz-portrait-512.webp";
 import "./portrait.css";
 
 export default function Hero() {
@@ -15,7 +16,11 @@ export default function Hero() {
       </div>
     </div>
     <div className="art">
-      <img className="portrait" src={portrait} alt="Kh Faiaz Hasan" width="1024" height="1536"/>
+      <img className="portrait" src={portrait}
+        srcSet={smallPortrait + " 512w, " + portrait + " 1024w"}
+        sizes="(max-width: 700px) 57vw, (max-width: 1304px) 34vw, 436px"
+        fetchPriority="high" alt="Kh Faiaz Hasan" width="1024" height="1536"/>
     </div>
   </section>;
 }
+
