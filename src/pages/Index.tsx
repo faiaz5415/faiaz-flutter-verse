@@ -10,7 +10,8 @@ export default function Index() {
   return <div className="folio">
     <a className="skip" href="#main">Skip to content</a>
     <Navigation />
-    <main id="main"><Hero /><Portfolio /><About /><Skills /></main>
+    <main id="main"><Hero /><Skills /><Portfolio /><About /></main>
     <Contact />
   </div>;
 }
+

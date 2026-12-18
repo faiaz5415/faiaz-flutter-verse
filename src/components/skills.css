@@ -1,0 +1,10 @@
+.skills { display:flex; align-items:center; border-block:1px solid #ddd; background:white; }
+.skill-window { overflow:auto; scrollbar-width:none; }
+.track,.track ul,.track li { display:flex; align-items:center; width:max-content; }
+.track { animation:travel 38s linear infinite; padding-block:22px; }
+.track li { gap:12px; padding-inline:34px; border-right:1px solid #ccc; font-weight:600; }
+.track img { width:36px; height:36px; }
+.skills button { flex:none; padding:16px; color:var(--blue); }
+.skill-window:focus-visible .track,.skill-window:active .track { animation-play-state:paused; }
+@media(hover:hover) { .skill-window:hover .track { animation-play-state:paused; } }
+@keyframes travel { to { transform:translateX(-50%); } }
