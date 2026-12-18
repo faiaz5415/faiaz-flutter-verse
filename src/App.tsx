@@ -9,7 +9,7 @@ export default function App() {
     <Suspense fallback={<p role="status">Loading…</p>}>
       <Routes>
         <Route path="/" element={<Index />} />
-        <Route path="/projects/voyage-ai" element={<VoyageAI />} />
+        <Route path="/projects/:slug" element={<VoyageAI />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>

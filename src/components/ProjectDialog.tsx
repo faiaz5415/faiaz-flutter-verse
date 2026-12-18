@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 
-const details = [
+export const paths=["proppin","ojais","voyage-ai","stemrn","jaysea-ai","kind-pack"].map(x=>"/projects/"+x);
+export const details = [
   ["Manage property and tenant records from one mobile workspace.", "Flutter · Firebase Auth · Provider · Dio"],
   ["Scan food to identify ingredients and view a nutrition estimate.", "Flutter · RxDart · GetX · RevenueCat"],
   ["I built the streaming chat, mapped multi-stop trips and integrated PayPal checkout.", "Flutter · Google Maps · SSE · Firebase"],
   ["Nursing students can follow lessons and access subscription content.", "Flutter · Stripe · Firebase Auth"],
   ["People can set an identity and boundaries to shape the tone of a conversation.", "Flutter · GetX · Dio · RxDart"],
-  ["This platform combines enterprise roles, commerce and AI-assisted calculations.", "Flutter · Firebase Auth · RxDart"]
+  ["This platform combines enterprise roles and commerce.", "Flutter · Firebase Auth · RxDart"]
 ];
 
 type Props = { work: string[][]; initial: number; close: () => void };
@@ -42,7 +43,7 @@ export default function ProjectDialog({work, initial, close}: Props) {
     <div className="project-body">
       <div className="viewer-image" key={image}><img className={zoom?"zoomed":""} src={image} alt={name}/></div>
       <div><h3>{name}</h3><p>{description}</p><p>{stack}</p>
-      {index===2 && <a href="/projects/voyage-ai">Read case study →</a>}</div>
+      <a href={paths[index]}>Read case study →</a></div>
     </div>
   </dialog>;
 }

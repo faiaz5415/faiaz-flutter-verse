@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/projects/voyage-ai", "destination": "/index.html" }
+    { "source": "/projects/:slug", "destination": "/index.html" }
   ]
 }
